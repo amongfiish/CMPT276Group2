@@ -19,6 +19,7 @@ public class Medication
     LocalTime time;
 
     // misc data
+    private int id;
     private String name;
     private String dosage;
 
@@ -28,6 +29,7 @@ public class Medication
 
     public Medication(String name, String dosage)
     {
+        this.id = Math.abs((name + dosage + System.nanoTime()).hashCode());
         this.name = name;
         this.dosage = dosage;
         this.time = LocalTime.MIDNIGHT;
@@ -36,6 +38,28 @@ public class Medication
         {
             this.weekdays.put(weekday, false);
         }
+    }
+
+    public int getId()
+    {
+        return id;
+    }
+
+    public void setId(int id)
+    {
+        this.id = id;
+    }
+
+    public boolean hasAnyWeekdaySelected()
+    {
+        for (Weekday weekday : Weekday.values())
+        {
+            if (weekday != Weekday.COUNT && Boolean.TRUE.equals(weekdays.get(weekday)))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     public boolean getWeekday(Weekday weekday)

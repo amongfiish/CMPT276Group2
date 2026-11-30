@@ -50,6 +50,7 @@ public class TakeMedicationAdapter extends RecyclerView.Adapter<TakeMedicationAd
                 med.markNotTaken();
             } else {
                 med.markTakenToday();
+                NotificationHelper.cancelNotification(v.getContext(), med.getId());
             }
 
             int pos = holder.getBindingAdapterPosition();
