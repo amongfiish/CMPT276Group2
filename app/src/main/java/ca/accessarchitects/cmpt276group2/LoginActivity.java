@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
 
+// Handles log-in, authentication, input validation, and password resets
 public class LoginActivity extends AppCompatActivity
 {
 
@@ -23,6 +24,7 @@ public class LoginActivity extends AppCompatActivity
     private TextView forgotPassword;
     private TextView goToSignUpText;
 
+    // Initializes UI components, Firebase Auth instance, and click listeners
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
@@ -54,15 +56,6 @@ public class LoginActivity extends AppCompatActivity
             loginUser(email, password);
         });
 
-        forgotPassword.setOnClickListener(v -> {
-            String enteredEmail = emailField.getText().toString().trim();
-            if (!enteredEmail.isEmpty()) {
-                sendPasswordReset(enteredEmail);
-            } else {
-                resetPassword();
-            }
-        });
-
         goToSignUpText.setOnClickListener(v -> {
             startActivity(new Intent(LoginActivity.this, SignUpActivity.class));
         });
@@ -80,6 +73,7 @@ public class LoginActivity extends AppCompatActivity
         });
     }
 
+    // Authenticates user with Firebase
     private void loginUser(String email, String password)
     {
         mAuth.signInWithEmailAndPassword(email, password)
@@ -94,6 +88,7 @@ public class LoginActivity extends AppCompatActivity
                 });
     }
 
+    // Brings user to MainActivity
     private void navigateToMainActivity()
     {
         Intent intent = new Intent(LoginActivity.this, MainActivity.class);
@@ -102,6 +97,7 @@ public class LoginActivity extends AppCompatActivity
         finish();
     }
 
+    // Pops up a dialog for password reset
     private void resetPassword()
     {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
@@ -132,6 +128,7 @@ public class LoginActivity extends AppCompatActivity
         builder.show();
     }
 
+    // Sends a password reset email
     private void sendPasswordReset(String email)
     {
         mAuth.sendPasswordResetEmail(email)
@@ -151,6 +148,7 @@ public class LoginActivity extends AppCompatActivity
                 });
     }
 
+    // Makes sure that email field is not empty and is a valid email pattern
     private boolean validateEmailField(String email)
     {
         if (email.isEmpty())

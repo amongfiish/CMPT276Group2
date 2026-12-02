@@ -4,8 +4,12 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
+// Responsible for displaying system notification, rescheduling next occurrence
+// and sending email notification to the contact(s)
 public class MedicationNotificationReceiver extends BroadcastReceiver
 {
+    // Gets medication reminder broadcast, shows the notification, schedules the next occurrence,
+    // and triggers the sending of the email to contact(s)
     @Override
     public void onReceive(Context context, Intent intent)
     {

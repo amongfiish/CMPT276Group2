@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
 
+// Manages sign up for new users
 public class SignUpActivity extends AppCompatActivity
 {
 
@@ -20,6 +21,7 @@ public class SignUpActivity extends AppCompatActivity
     private Button signUpButton;
     private TextView backToLoginText;
 
+    // Initializes UI components, Firebase Auth instance, and click listeners
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
@@ -72,6 +74,7 @@ public class SignUpActivity extends AppCompatActivity
         backToLoginText.setOnClickListener(v -> finish());
     }
 
+    // Validates that the password meets the requirement format
     private String validatePassword(String password)
     {
         if (password.length() < 6)
@@ -125,6 +128,7 @@ public class SignUpActivity extends AppCompatActivity
         return null;
     }
 
+    // Registers new user
     private void registerUser(String email, String password)
     {
         mAuth.createUserWithEmailAndPassword(email, password)
@@ -142,6 +146,7 @@ public class SignUpActivity extends AppCompatActivity
                 });
     }
 
+    // Brings user to MainActivity
     private void navigateToMainActivity()
     {
         Intent intent = new Intent(SignUpActivity.this, MainActivity.class);
