@@ -15,10 +15,15 @@ public class MedicationNotificationReceiver extends BroadcastReceiver
         }
 
         int medicationId = intent.getIntExtra(NotificationHelper.EXTRA_MEDICATION_ID, -1);
+
         String rawName = intent.getStringExtra(NotificationHelper.EXTRA_MEDICATION_NAME);
+
         String name = (rawName != null && !rawName.trim().isEmpty()) ? rawName.trim() : "Medication";
+
         String dosage = intent.getStringExtra(NotificationHelper.EXTRA_MEDICATION_DOSAGE);
+
         int calendarDay = intent.getIntExtra(NotificationHelper.EXTRA_DAY_OF_WEEK, -1);
+
         boolean isDaily = intent.getBooleanExtra(NotificationHelper.EXTRA_IS_DAILY, false);
 
         String title = "Medication Reminder: " + name;
@@ -38,5 +43,17 @@ public class MedicationNotificationReceiver extends BroadcastReceiver
 
         // Reschedule next occurrence (next week or next day)
         NotificationHelper.rescheduleNextOccurrence(context, medicationId, name, dosage, calendarDay, isDaily);
+
+        // Send email notification to contacts if any exist
+        if (EmailSender.hasContactEmails(context))
+        {
+            final PendingResult pendingResult = goAsync();
+            EmailSender.sendBackgroundEmailAsync(
+                    context,
+                    name,
+                    dosage,
+                    (success, resultMessage) -> pendingResult.finish()
+            );
+        }
     }
 }
