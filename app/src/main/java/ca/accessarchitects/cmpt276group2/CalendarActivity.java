@@ -20,7 +20,6 @@ import java.util.Set;
 // Days with medication are highlighted, and tapping one lists what to take that day.
 public class CalendarActivity extends AppCompatActivity
 {
-    private static final String HINT = "Tap a highlighted day to see its medications";
 
     private TextView monthTitle;
     private TextView dayTitle;
@@ -85,10 +84,9 @@ public class CalendarActivity extends AppCompatActivity
     // builds the grid for the month we're on and highlights the medication days
     private void showMonth()
     {
-        monthTitle.setText(monthName(shownMonth) + " " + shownYear);
+        monthTitle.setText(getString(R.string.calendar_month_title, monthName(shownMonth), shownYear));
 
-        // the old selection doesn't apply to a different month, so clear it
-        dayTitle.setText(HINT);
+        dayTitle.setText(R.string.calendar_hint);
         dayAdapter.setMedications(new ArrayList<>());
 
         Calendar cal = Calendar.getInstance();
@@ -117,7 +115,7 @@ public class CalendarActivity extends AppCompatActivity
     // fills the list under the calendar with the tapped day's medications
     private void showDayDetails(int day)
     {
-        dayTitle.setText(monthName(shownMonth) + " " + day + ", " + shownYear);
+        dayTitle.setText(getString(R.string.calendar_day_title, monthName(shownMonth), day, shownYear));
         dayAdapter.setMedications(getMedicationsFor(shownYear, shownMonth, day));
     }
 

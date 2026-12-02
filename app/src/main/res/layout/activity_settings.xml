@@ -17,7 +17,7 @@
             android:id="@+id/textView2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Settings"
+            android:text="@string/settings_title"
             android:textAlignment="center"
             android:textSize="34sp"
             android:textStyle="bold" />
@@ -28,12 +28,12 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="50dp"
-            android:text="Log Out" />
+            android:text="@string/action_log_out" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="First Reminder Notification (Before dosage time)"
+            android:text="@string/settings_first_reminder"
             android:textAlignment="center"
             android:textStyle="bold"
             android:layout_marginTop="100dp" />
@@ -49,25 +49,25 @@
                 android:id="@+id/reminder1Option1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="25 mins" />
+                android:text="@string/minutes_25" />
 
             <RadioButton
                 android:id="@+id/reminder1Option2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="20 mins" />
+                android:text="@string/minutes_20" />
 
             <RadioButton
                 android:id="@+id/reminder1Option3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="15 mins" />
+                android:text="@string/minutes_15" />
         </RadioGroup>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Second Reminder Notification (Before dosage time)"
+            android:text="@string/settings_second_reminder"
             android:textAlignment="center"
             android:textStyle="bold"
             android:layout_marginTop="25dp" />
@@ -83,19 +83,19 @@
                 android:id="@+id/reminder2Option1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="10 mins" />
+                android:text="@string/minutes_10" />
 
             <RadioButton
                 android:id="@+id/reminder2Option2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="5 mins" />
+                android:text="@string/minutes_5" />
         </RadioGroup>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="First Warning Notification (After dosage time)"
+            android:text="@string/settings_first_warning"
             android:textAlignment="center"
             android:textStyle="bold"
             android:layout_marginTop="25dp" />
@@ -111,25 +111,25 @@
                 android:id="@+id/warning1Option1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="2 mins" />
+                android:text="@string/minutes_2" />
 
             <RadioButton
                 android:id="@+id/warning1Option2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="5 mins" />
+                android:text="@string/minutes_5" />
 
             <RadioButton
                 android:id="@+id/warning1Option3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="7 mins" />
+                android:text="@string/minutes_7" />
         </RadioGroup>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Second Warning Notification (After dosage time)"
+            android:text="@string/settings_second_warning"
             android:textAlignment="center"
             android:textStyle="bold"
             android:layout_marginTop="25dp" />
@@ -145,19 +145,19 @@
                 android:id="@+id/warning2Option1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="10 mins" />
+                android:text="@string/minutes_10" />
 
             <RadioButton
                 android:id="@+id/warning2Option2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="12 mins" />
+                android:text="@string/minutes_12" />
 
             <RadioButton
                 android:id="@+id/warning2Option3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="15 mins" />
+                android:text="@string/minutes_15" />
         </RadioGroup>
 
     </LinearLayout>

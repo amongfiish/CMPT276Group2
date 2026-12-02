@@ -46,7 +46,7 @@ public class LoginActivity extends AppCompatActivity
             }
 
             if (password.isEmpty()) {
-                passwordField.setError("Password is required");
+                passwordField.setError(getString(R.string.auth_error_password_required));
                 passwordField.requestFocus();
                 return;
             }
@@ -85,11 +85,12 @@ public class LoginActivity extends AppCompatActivity
         mAuth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
-                        Toast.makeText(LoginActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(LoginActivity.this, R.string.auth_login_success, Toast.LENGTH_SHORT).show();
                         navigateToMainActivity();
                     } else {
-                        Toast.makeText(LoginActivity.this, "Authentication failed: " +
-                                task.getException().getMessage(), Toast.LENGTH_LONG).show();
+                        Toast.makeText(LoginActivity.this,
+                                getString(R.string.auth_failed, task.getException().getMessage()),
+                                Toast.LENGTH_LONG).show();
                     }
                 });
     }
@@ -105,30 +106,30 @@ public class LoginActivity extends AppCompatActivity
     private void resetPassword()
     {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Reset Password");
-        builder.setMessage("Enter the email address associated with your account.");
+        builder.setTitle(R.string.auth_reset_title);
+        builder.setMessage(R.string.auth_reset_message);
 
         final EditText resetEmailInput = new EditText(this);
         resetEmailInput.setInputType(InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
-        resetEmailInput.setHint("Email");
+        resetEmailInput.setHint(R.string.auth_hint_email);
         builder.setView(resetEmailInput);
 
-        builder.setPositiveButton("Send Link", (dialog, which) -> {
+        builder.setPositiveButton(R.string.auth_send_link, (dialog, which) -> {
             String email = resetEmailInput.getText().toString().trim();
 
             if (email.isEmpty()) {
-                Toast.makeText(LoginActivity.this, "Please enter an email address", Toast.LENGTH_SHORT).show();
+                Toast.makeText(LoginActivity.this, R.string.auth_toast_enter_email, Toast.LENGTH_SHORT).show();
                 return;
             }
             if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                Toast.makeText(LoginActivity.this, "Please enter a valid email address", Toast.LENGTH_SHORT).show();
+                Toast.makeText(LoginActivity.this, R.string.auth_error_email_invalid, Toast.LENGTH_SHORT).show();
                 return;
             }
 
             sendPasswordReset(email);
         });
 
-        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
+        builder.setNegativeButton(R.string.action_cancel, (dialog, which) -> dialog.cancel());
         builder.show();
     }
 
@@ -139,14 +140,16 @@ public class LoginActivity extends AppCompatActivity
                     if (task.isSuccessful()) {
                         Toast.makeText(
                                 LoginActivity.this,
-                                "Password reset email sent. Check your inbox (and spam folder).",
+                                R.string.auth_reset_sent,
                                 Toast.LENGTH_LONG
                         ).show();
                     } else {
                         String errorMessage = (task.getException() != null)
                                 ? task.getException().getMessage()
-                                : "Could not send reset email";
-                        Toast.makeText(LoginActivity.this, "Error: " + errorMessage, Toast.LENGTH_LONG).show();
+                                : getString(R.string.auth_reset_failed_default);
+                        Toast.makeText(LoginActivity.this,
+                                getString(R.string.auth_error_format, errorMessage),
+                                Toast.LENGTH_LONG).show();
                     }
                 });
     }
@@ -155,13 +158,13 @@ public class LoginActivity extends AppCompatActivity
     {
         if (email.isEmpty())
         {
-            emailField.setError("Email is required");
+            emailField.setError(getString(R.string.auth_error_email_required));
             emailField.requestFocus();
             return false;
         }
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches())
         {
-            emailField.setError("Please enter a valid email address");
+            emailField.setError(getString(R.string.auth_error_email_invalid));
             emailField.requestFocus();
             return false;
         }

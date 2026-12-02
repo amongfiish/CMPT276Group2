@@ -39,21 +39,21 @@ public class SignUpActivity extends AppCompatActivity
 
             if (email.isEmpty())
             {
-                emailField.setError("Email is required");
+                emailField.setError(getString(R.string.auth_error_email_required));
                 emailField.requestFocus();
                 return;
             }
 
             if (!Patterns.EMAIL_ADDRESS.matcher(email).matches())
             {
-                emailField.setError("Please enter a valid email address");
+                emailField.setError(getString(R.string.auth_error_email_invalid));
                 emailField.requestFocus();
                 return;
             }
 
             if (password.isEmpty())
             {
-                passwordField.setError("Password is required");
+                passwordField.setError(getString(R.string.auth_error_password_required));
                 passwordField.requestFocus();
                 return;
             }
@@ -76,7 +76,7 @@ public class SignUpActivity extends AppCompatActivity
     {
         if (password.length() < 6)
         {
-            return "Password must be at least 6 characters";
+            return getString(R.string.auth_pw_min_length);
         }
 
         boolean hasUpper = false;
@@ -107,19 +107,19 @@ public class SignUpActivity extends AppCompatActivity
 
         if (!hasUpper)
         {
-            return "Password must include at least 1 uppercase letter";
+            return getString(R.string.auth_pw_need_upper);
         }
         if (!hasLower)
         {
-            return "Password must include at least 1 lowercase letter";
+            return getString(R.string.auth_pw_need_lower);
         }
         if (!hasNum)
         {
-            return "Password must include at least 1 number";
+            return getString(R.string.auth_pw_need_number);
         }
         if (!hasSpecial)
         {
-            return "Password must include at least 1 special character";
+            return getString(R.string.auth_pw_need_special);
         }
 
         return null;
@@ -131,13 +131,14 @@ public class SignUpActivity extends AppCompatActivity
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful())
                     {
-                        Toast.makeText(SignUpActivity.this, "Registration Successful!", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(SignUpActivity.this, R.string.auth_signup_success, Toast.LENGTH_SHORT).show();
                         navigateToMainActivity();
                     }
                     else
                     {
-                        Toast.makeText(SignUpActivity.this, "Authentication failed: " +
-                                task.getException().getMessage(), Toast.LENGTH_LONG).show();
+                        Toast.makeText(SignUpActivity.this,
+                                getString(R.string.auth_failed, task.getException().getMessage()),
+                                Toast.LENGTH_LONG).show();
                     }
                 });
     }

@@ -11,6 +11,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.time.DayOfWeek;
+import java.time.format.TextStyle;
+import java.util.Locale;
+
 // functionally identical to ContactAdapter. check there for relevant comments.
 public class MedicationAdapter extends RecyclerView.Adapter<MedicationAdapter.MedicationViewHolder>
 {
@@ -39,23 +43,32 @@ public class MedicationAdapter extends RecyclerView.Adapter<MedicationAdapter.Me
     public void onBindViewHolder(@NonNull MedicationViewHolder holder, int position)
     {
         Medication medication = DataHandler.getInstance().getMedication(position);
+        if (medication == null) {
+            return;
+        }
+
         holder.nameView.setText(medication.getName());
         holder.dosageView.setText(medication.getDosage());
 
-        StringBuilder timeViewText = new StringBuilder(medication.getTime().toString() + " (");
+        StringBuilder days = new StringBuilder();
         for (Medication.Weekday weekday : Medication.Weekday.values())
         {
-            if (medication.getWeekday(weekday))
+            if (weekday == Medication.Weekday.COUNT || !medication.getWeekday(weekday))
             {
-                timeViewText
-                        .append(weekday.toString().charAt(0))
-                        .append(weekday.toString().charAt(1))
-                        .append(",");
+                continue;
             }
+            if (days.length() > 0)
+            {
+                days.append(", ");
+            }
+            days.append(DayOfWeek.valueOf(weekday.name())
+                    .getDisplayName(TextStyle.SHORT, Locale.getDefault()));
         }
-        timeViewText.append(")");
 
-        holder.timeView.setText(timeViewText.toString());
+        String timeText = days.length() == 0
+                ? medication.getTime().toString()
+                : medication.getTime() + " (" + days + ")";
+        holder.timeView.setText(timeText);
         // TODO: holder.imageView.setImageBitmap(..);
 
         holder.editView.setOnClickListener(v -> {

@@ -9,7 +9,7 @@
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Name">
+        android:hint="@string/contacts_hint_name">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/inputName"
@@ -22,7 +22,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:hint="Email">
+        android:hint="@string/contacts_hint_email">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/inputEmail"
@@ -35,7 +35,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:hint="Phone number">
+        android:hint="@string/contacts_hint_phone">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/inputPhone"

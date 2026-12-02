@@ -1,9 +1,140 @@
-<!--
-    TODO: replace all hardcoded text with strings in
-          this file.
--->
-
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">CMPT276Group2</string>
     <string name="button_add_medication">Add Medication</string>
+
+    <!-- shared buttons -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_log_out">Log Out</string>
+
+    <!-- navbar -->
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_main">Main</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- main screen -->
+    <string name="main_new_contact">New Contact</string>
+    <string name="main_heading_today">Today\'s Medications</string>
+    <string name="main_empty_medications">No medications yet.\nTap Add Medication to get started.</string>
+
+    <!-- contacts screen -->
+    <string name="contacts_title">Contacts</string>
+    <string name="contacts_add_description">Add contact</string>
+    <string name="contacts_edit_description">Edit contact</string>
+    <string name="contacts_empty">No contacts yet.\nTap + to add one.</string>
+    <string name="contacts_dialog_add_title">Add Contact</string>
+    <string name="contacts_dialog_edit_title">Edit Contact</string>
+    <string name="contacts_hint_name">Name</string>
+    <string name="contacts_hint_email">Email</string>
+    <string name="contacts_hint_phone">Phone number</string>
+    <string name="contacts_error_name_required">Name is required</string>
+    <string name="contacts_error_email_or_phone">Enter an email or phone number</string>
+
+    <!-- medications screen -->
+    <string name="med_title">Medications</string>
+    <string name="med_add_description">Add medication</string>
+    <string name="med_edit_description">Edit medication</string>
+    <string name="med_empty">No medications yet.\nTap + to add one.</string>
+    <string name="med_hint_name">Name</string>
+    <string name="med_hint_dosage">Dosage</string>
+    <string name="med_set_time">Set Time</string>
+    <string name="toggle_on">on</string>
+    <string name="toggle_off">off</string>
+
+    <!-- weekdays -->
+    <string name="weekday_monday">Monday</string>
+    <string name="weekday_tuesday">Tuesday</string>
+    <string name="weekday_wednesday">Wednesday</string>
+    <string name="weekday_thursday">Thursday</string>
+    <string name="weekday_friday">Friday</string>
+    <string name="weekday_saturday">Saturday</string>
+    <string name="weekday_sunday">Sunday</string>
+
+    <!-- calendar screen -->
+    <string name="calendar_prev_month">Previous month</string>
+    <string name="calendar_next_month">Next month</string>
+    <string name="calendar_hint">Tap a highlighted day to see its medications</string>
+    <string name="calendar_month_title">%1$s %2$d</string>
+    <string name="calendar_day_title">%1$s %2$d, %3$d</string>
+    <string name="calendar_weekday_sun">S</string>
+    <string name="calendar_weekday_mon">M</string>
+    <string name="calendar_weekday_tue">T</string>
+    <string name="calendar_weekday_wed">W</string>
+    <string name="calendar_weekday_thu">T</string>
+    <string name="calendar_weekday_fri">F</string>
+    <string name="calendar_weekday_sat">S</string>
+
+    <!-- medication cards on the main screen -->
+    <string name="med_dosage_time">%1$s · %2$s</string>
+    <string name="take_mark_taken">Mark taken</string>
+    <string name="take_taken">✓ Taken</string>
+    <string name="take_desc_taken">%1$s taken. Tap to mark as not taken.</string>
+    <string name="take_desc_mark">Mark %1$s as taken.</string>
+
+    <!-- settings screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_first_reminder">First Reminder Notification (Before dosage time)</string>
+    <string name="settings_second_reminder">Second Reminder Notification (Before dosage time)</string>
+    <string name="settings_first_warning">First Warning Notification (After dosage time)</string>
+    <string name="settings_second_warning">Second Warning Notification (After dosage time)</string>
+    <string name="minutes_2">2 mins</string>
+    <string name="minutes_5">5 mins</string>
+    <string name="minutes_7">7 mins</string>
+    <string name="minutes_10">10 mins</string>
+    <string name="minutes_12">12 mins</string>
+    <string name="minutes_15">15 mins</string>
+    <string name="minutes_20">20 mins</string>
+    <string name="minutes_25">25 mins</string>
+
+    <!-- login and sign up -->
+    <string name="auth_hint_email">Email</string>
+    <string name="auth_hint_password">Password</string>
+    <string name="auth_login_title">Welcome Back!</string>
+    <string name="auth_log_in">Log In</string>
+    <string name="auth_forgot_password">Forgot Password</string>
+    <string name="auth_go_to_signup">Don\'t have an account? Sign Up</string>
+    <string name="auth_signup_title">Create Account</string>
+    <string name="auth_password_requirements">Minimum 6 characters and must include: 1 uppercase, 1 lowercase, 1 number, and 1 special character</string>
+    <string name="auth_sign_up">Sign Up</string>
+    <string name="auth_back_to_login">Already have an account? Log In</string>
+
+    <!-- medication dialog -->
+    <string name="med_dialog_add_title">Add Medication</string>
+    <string name="med_dialog_edit_title">Edit Medication</string>
+
+    <!-- notification -->
+    <string name="notification_channel_name">Medication Reminders</string>
+    <string name="notification_channel_description">Notifications for scheduled medication times</string>
+
+    <!-- login, sign up, password reset messages -->
+    <string name="auth_error_email_required">Email is required</string>
+    <string name="auth_error_email_invalid">Please enter a valid email address</string>
+    <string name="auth_error_password_required">Password is required</string>
+    <string name="auth_login_success">Login Successful!</string>
+    <string name="auth_signup_success">Registration Successful!</string>
+    <string name="auth_failed">Authentication failed: %1$s</string>
+    <string name="auth_error_format">Error: %1$s</string>
+    <string name="auth_reset_title">Reset Password</string>
+    <string name="auth_reset_message">Enter the email address associated with your account.</string>
+    <string name="auth_send_link">Send Link</string>
+    <string name="auth_toast_enter_email">Please enter an email address</string>
+    <string name="auth_reset_sent">Password reset email sent. Check your inbox (and spam folder).</string>
+    <string name="auth_reset_failed_default">Could not send reset email</string>
+    <string name="auth_pw_min_length">Password must be at least 6 characters</string>
+    <string name="auth_pw_need_upper">Password must include at least 1 uppercase letter</string>
+    <string name="auth_pw_need_lower">Password must include at least 1 lowercase letter</string>
+    <string name="auth_pw_need_number">Password must include at least 1 number</string>
+    <string name="auth_pw_need_special">Password must include at least 1 special character</string>
+
+    <!-- medication reminder notification -->
+    <string name="notif_default_name">Medication</string>
+    <string name="notif_title">Medication Reminder: %1$s</string>
+    <string name="notif_message_with_dosage">Time to take your %1$s of %2$s.</string>
+    <string name="notif_message_no_dosage">Time to take your %1$s.</string>
+
+    <!-- calendar day accessibility labels -->
+    <string name="calendar_day_desc">Day %1$d</string>
+    <string name="calendar_day_desc_medication">Day %1$d, has medication</string>
 </resources>

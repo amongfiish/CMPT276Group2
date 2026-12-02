@@ -89,14 +89,14 @@ public class MedicationActivity extends AppCompatActivity
         inputTime.setText(medicationTime.toString());
 
         AlertDialog.Builder builder = new AlertDialog.Builder(this)
-                .setTitle(isEdit ? "Edit Medication" : "Add Medication")
+                .setTitle(isEdit ? R.string.med_dialog_edit_title : R.string.med_dialog_add_title)
                 .setView(form)
-                .setPositiveButton("Save", null)
-                .setNegativeButton("Cancel", null);
+                .setPositiveButton(R.string.action_save, null)
+                .setNegativeButton(R.string.action_cancel, null);
 
         if (isEdit && existing != null)
         {
-            builder.setNeutralButton("Delete", (d, which) -> {
+            builder.setNeutralButton(R.string.action_delete, (d, which) -> {
                 NotificationHelper.cancelMedicationAlarms(this, existing);
                 DataHandler.getInstance().removeMedication(position);
                 adapter.notifyItemRemoved(position);
@@ -112,7 +112,7 @@ public class MedicationActivity extends AppCompatActivity
                     String dosage = inputDosage.getText() != null ? inputDosage.getText().toString().trim() : "";
 
                     if (TextUtils.isEmpty(name)) {
-                        inputName.setError("Name is required");
+                        inputName.setError(getString(R.string.contacts_error_name_required));
                         return;
                     }
 

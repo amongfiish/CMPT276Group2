@@ -1,5 +1,6 @@
 package ca.accessarchitects.cmpt276group2;
 
+import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -39,8 +40,9 @@ public class TakeMedicationAdapter extends RecyclerView.Adapter<TakeMedicationAd
             return;
         }
 
+        Context context = holder.itemView.getContext();
         holder.name.setText(med.getName());
-        holder.dosage.setText(med.getDosage() + " · " + med.getTime());
+        holder.dosage.setText(context.getString(R.string.med_dosage_time, med.getDosage(), med.getTime()));
 
         style(holder, med);
 
@@ -58,7 +60,7 @@ public class TakeMedicationAdapter extends RecyclerView.Adapter<TakeMedicationAd
                 notifyItemChanged(pos);
             }
 
-            // TODO (reminders): stopping remainder after taken
+            // TODO (reminders): stopping reminder after taken
 
             // TODO (database): save medication
         });
@@ -67,6 +69,7 @@ public class TakeMedicationAdapter extends RecyclerView.Adapter<TakeMedicationAd
     private void style(ViewHolder holder, Medication med)
     {
         MaterialButton button = holder.takenButton;
+        Context context = button.getContext();
 
         if (med.isTakenToday()) {
             holder.card.setCardBackgroundColor(TAKEN_CARD);
@@ -74,22 +77,22 @@ public class TakeMedicationAdapter extends RecyclerView.Adapter<TakeMedicationAd
             holder.name.setPaintFlags(holder.name.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
             holder.dosage.setTextColor(TAKEN_TEXT);
 
-            button.setText("✓ Taken");
+            button.setText(R.string.take_taken);
             button.setBackgroundTintList(ColorStateList.valueOf(Color.TRANSPARENT));
             button.setStrokeColor(ColorStateList.valueOf(TAKEN_TEXT));
             button.setTextColor(TAKEN_TEXT);
-            button.setContentDescription(med.getName() + " taken. Tap to mark as not taken.");
+            button.setContentDescription(context.getString(R.string.take_desc_taken, med.getName()));
         } else {
             holder.card.setCardBackgroundColor(Color.WHITE);
             holder.name.setTextColor(PURPLE);
             holder.name.setPaintFlags(holder.name.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
             holder.dosage.setTextColor(NORMAL_DOSAGE);
 
-            button.setText("Mark taken");
+            button.setText(R.string.take_mark_taken);
             button.setBackgroundTintList(ColorStateList.valueOf(PURPLE));
             button.setStrokeColor(ColorStateList.valueOf(PURPLE));
             button.setTextColor(Color.WHITE);
-            button.setContentDescription("Mark " + med.getName() + " as taken.");
+            button.setContentDescription(context.getString(R.string.take_desc_mark, med.getName()));
         }
     }
 

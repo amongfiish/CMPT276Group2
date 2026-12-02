@@ -59,14 +59,14 @@ public class ContactActivity extends AppCompatActivity
         }
 
         AlertDialog.Builder builder = new AlertDialog.Builder(this)
-                .setTitle(isEdit ? "Edit Contact" : "Add Contact")
+                .setTitle(isEdit ? R.string.contacts_dialog_edit_title : R.string.contacts_dialog_add_title)
                 .setView(form)
-                .setPositiveButton("Save", null)
-                .setNegativeButton("Cancel", null);
+                .setPositiveButton(R.string.action_save, null)
+                .setNegativeButton(R.string.action_cancel, null);
 
         if (isEdit)
         {
-            builder.setNeutralButton("Delete", (d, which) -> {
+            builder.setNeutralButton(R.string.action_delete, (d, which) -> {
                 DataHandler.getInstance().removeContact(position);
                 adapter.notifyItemRemoved(position);
                 updateEmptyState();
@@ -83,11 +83,11 @@ public class ContactActivity extends AppCompatActivity
                     String phone = inputPhone.getText().toString().trim();
 
                     if (TextUtils.isEmpty(name)) {
-                        inputName.setError("Name is required");
+                        inputName.setError(getString(R.string.contacts_error_name_required));
                         return;
                     }
                     if (TextUtils.isEmpty(email) && TextUtils.isEmpty(phone)) {
-                        Toast.makeText(this, "Enter an email or phone number",
+                        Toast.makeText(this, R.string.contacts_error_email_or_phone,
                                 Toast.LENGTH_SHORT).show();
                         return;
                     }

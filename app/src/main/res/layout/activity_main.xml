@@ -27,7 +27,7 @@
             android:id="@+id/buttonNewContact"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="New Contact" />
+            android:text="@string/main_new_contact"/>
 
     </LinearLayout>
 
@@ -38,7 +38,7 @@
         android:layout_marginStart="20dp"
         android:layout_marginTop="12dp"
         android:layout_marginEnd="20dp"
-        android:text="Today's Medications"
+        android:text="@string/main_heading_today"
         android:textColor="?attr/colorPrimary"
         android:textSize="22sp"
         android:textStyle="bold"
@@ -61,7 +61,7 @@
         android:id="@+id/emptyMedsText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="No medications yet.\nTap Add Medication to get started."
+        android:text="@string/main_empty_medications"
         android:textAlignment="center"
         android:textColor="#7A7A7A"
         android:textSize="16sp"

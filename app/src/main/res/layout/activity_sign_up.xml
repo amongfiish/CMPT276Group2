@@ -9,7 +9,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Create Account"
+        android:text="@string/auth_signup_title"
         android:textSize="28sp"
         android:textStyle="bold"
         android:layout_marginBottom="32dp"/>
@@ -18,7 +18,7 @@
         android:id="@+id/emailField"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Email"
+        android:hint="@string/auth_hint_email"
         android:inputType="textEmailAddress"
         android:minHeight="48dp"
         android:layout_marginBottom="16dp"/>
@@ -27,7 +27,7 @@
         android:id="@+id/passwordField"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Password"
+        android:hint="@string/auth_hint_password"
         android:inputType="textPassword"
         android:minHeight="48dp" />
 
@@ -35,7 +35,7 @@
         android:id="@+id/passwordReq"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Minimum 6 characters and must include: 1 uppercase, 1 lowercase, 1 number, and 1 special character"
+        android:text="@string/auth_password_requirements"
         android:textSize="12sp"
         android:textColor="@android:color/darker_gray"
         android:layout_marginBottom="20dp" />
@@ -44,14 +44,14 @@
         android:id="@+id/signUpButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Sign Up"
+        android:text="@string/auth_sign_up"
         android:minHeight="48dp"/>
 
     <TextView
         android:id="@+id/backToLoginText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Already have an account? Log In"
+        android:text="@string/auth_back_to_login"
         android:textColor="@android:color/holo_blue_dark"
         android:padding="8dp" />
 
