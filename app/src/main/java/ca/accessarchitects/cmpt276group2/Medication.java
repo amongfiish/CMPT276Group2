@@ -5,9 +5,72 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.time.LocalDate;
 
+import androidx.annotation.NonNull;
+import androidx.room3.ColumnInfo;
+import androidx.room3.ColumnTypeConverter;
+import androidx.room3.Entity;
+import androidx.room3.PrimaryKey;
+
+import org.jetbrains.annotations.NotNull;
+
 // stores information about a medication
+@Entity
 public class Medication
 {
+    public static class MedicationConverter
+    {
+        @ColumnTypeConverter
+        public static String weekdaysToString(Map<Weekday, Boolean> weekdayMap)
+        {
+            StringBuilder weekdayString = new StringBuilder();
+            for (Weekday day : Weekday.values())
+            {
+                boolean value = Boolean.TRUE.equals(weekdayMap.get(day));
+                if (value)
+                {
+                    weekdayString.append("1");
+                }
+                else
+                {
+                    weekdayString.append("0");
+                }
+            }
+            return weekdayString.toString();
+        }
+
+        @ColumnTypeConverter
+        public static Map<Weekday, Boolean> stringToWeekdays(String weekdayString)
+        {
+            Map<Weekday, Boolean> weekdayMap = new EnumMap<>(Weekday.class);
+
+            for (Weekday day : Weekday.values())
+            {
+                if (weekdayString.charAt(day.ordinal()) == '1')
+                {
+                    weekdayMap.replace(day, true);
+                }
+                else
+                {
+                    weekdayMap.replace(day, false);
+                }
+            }
+
+            return weekdayMap;
+        }
+
+        @ColumnTypeConverter
+        public static String localTimeToString(LocalTime time)
+        {
+            return time.toString();
+        }
+
+        @ColumnTypeConverter
+        public static LocalTime stringToLocalTime(String time)
+        {
+            return LocalTime.parse(time);
+        }
+    }
+
     // routine replacement
     public enum Weekday
     {
@@ -15,14 +78,22 @@ public class Medication
         FRIDAY, SATURDAY, SUNDAY, COUNT
     }
 
+    @ColumnInfo
     Map<Weekday, Boolean> weekdays = new EnumMap<>(Weekday.class);
+    @ColumnInfo
     LocalTime time;
 
     // misc data
+    @ColumnInfo
     private int id;
+    @ColumnInfo
+    @PrimaryKey
+    @NotNull
     private String name;
+    @ColumnInfo
     private String dosage;
 
+    @ColumnInfo
     private String lastTakenDate = "";
 
     // TODO image of medication
@@ -64,15 +135,7 @@ public class Medication
 
     public boolean getWeekday(Weekday weekday)
     {
-        try
-        {
-            return weekdays.get(weekday);
-        }
-        catch (Exception e)
-        {
-            // TODO
-            return false;
-        }
+        return Boolean.TRUE.equals(weekdays.get(weekday));
     }
 
     public void setWeekday(Weekday weekday)
@@ -112,7 +175,7 @@ public class Medication
     }
 
     // getters/setters
-    public String getName()
+    public @NotNull String getName()
     {
         return name;
     }
@@ -121,7 +184,7 @@ public class Medication
         return dosage;
     }
 
-    public void setName(String name)
+    public void setName(@NotNull String name)
     {
         this.name = name;
     }
@@ -144,6 +207,16 @@ public class Medication
     public void markNotTaken()
     {
         lastTakenDate = "";
+    }
+
+    public String getLastTakenDate()
+    {
+        return lastTakenDate;
+    }
+
+    public void setLastTakenDate(String lastTakenDate)
+    {
+        this.lastTakenDate = lastTakenDate;
     }
 
     // TODO: addRoutine() and related for release 2 :)

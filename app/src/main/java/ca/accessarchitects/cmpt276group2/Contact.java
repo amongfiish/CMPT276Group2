@@ -1,10 +1,23 @@
 package ca.accessarchitects.cmpt276group2;
 
+import androidx.annotation.NonNull;
+import androidx.room3.ColumnInfo;
+import androidx.room3.Entity;
+import androidx.room3.PrimaryKey;
+
+import org.jetbrains.annotations.NotNull;
+
 // skeleton of the Contact class to be used with notifications
+@Entity
 public class Contact
 {
-    private String name;
+    @ColumnInfo
+    @PrimaryKey
+    @NotNull
+    private String name = "";
+    @ColumnInfo
     private String email;
+    @ColumnInfo
     private String phoneNumber;
 
     // constructor
@@ -16,8 +29,8 @@ public class Contact
     }
 
     // getters and setters
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public @NotNull String getName() { return name; }
+    public void setName(@NotNull String name) { this.name = name; }
 
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
