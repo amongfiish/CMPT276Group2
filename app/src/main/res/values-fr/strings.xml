@@ -35,8 +35,8 @@
     <string name="med_hint_name">Nom</string>
     <string name="med_hint_dosage">Dose</string>
     <string name="med_set_time">Choisir l\'heure</string>
-    <string name="toggle_on">oui</string>
-    <string name="toggle_off">non</string>
+    <string name="toggle_on">activer</string>
+    <string name="toggle_off">deactiver</string>
 
     <string name="weekday_monday">Lundi</string>
     <string name="weekday_tuesday">Mardi</string>
