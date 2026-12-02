@@ -1,12 +1,16 @@
 package ca.accessarchitects.cmpt276group2;
 
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -21,7 +25,6 @@ public class MainActivity extends AppCompatActivity
 {
 
     private FirebaseAuth mAuth;
-    private Button logoutButton;
 
     // the list of medications with Taken buttons
     private TakeMedicationAdapter dueAdapter;
@@ -34,17 +37,10 @@ public class MainActivity extends AppCompatActivity
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
 
+        NotificationHelper.createNotificationChannel(this);
+        checkNotificationPermission();
+
         mAuth = FirebaseAuth.getInstance();
-        logoutButton = findViewById(R.id.logoutButton);
-
-        logoutButton.setOnClickListener(v -> {
-            mAuth.signOut();
-            Intent intent = new Intent(MainActivity.this, LoginActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            finish();
-        });
-
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -97,5 +93,18 @@ public class MainActivity extends AppCompatActivity
 
         boolean hasMedications = DataHandler.getInstance().getMedicationCount() > 0;
         emptyMedsText.setVisibility(hasMedications ? View.GONE : View.VISIBLE);
+    }
+
+    private void checkNotificationPermission()
+    {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
+        {
+            if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED)
+            {
+                ActivityCompat.requestPermissions(this,
+                        new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 101);
+            }
+        }
     }
 }

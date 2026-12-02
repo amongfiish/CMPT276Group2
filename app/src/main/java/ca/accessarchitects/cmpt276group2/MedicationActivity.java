@@ -1,4 +1,5 @@
 package ca.accessarchitects.cmpt276group2;
+
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -17,17 +18,13 @@ import com.google.android.material.textfield.TextInputEditText;
 
 import java.time.LocalTime;
 
-// TODO: remove all the if statements sorry guys i'll fix this in a future push i just
-//       wanted to get it working for now...
-
-// functionally the same as ContactActivity. might be able to condense these into one file.
-// see that file for comments.
 public class MedicationActivity extends AppCompatActivity
 {
 
     private MedicationAdapter adapter;
     private TextView emptyText;
     private LocalTime medicationTime = LocalTime.MIDNIGHT;
+    private TextView dialogTimeText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState)
@@ -52,7 +49,7 @@ public class MedicationActivity extends AppCompatActivity
     private void showMedicationDialog(int position)
     {
         boolean isEdit = position >= 0;
-        Medication existing = DataHandler.getInstance().getMedication(position);
+        Medication existing = isEdit ? DataHandler.getInstance().getMedication(position) : null;
 
         medicationTime = LocalTime.MIDNIGHT;
 
@@ -60,6 +57,7 @@ public class MedicationActivity extends AppCompatActivity
         TextInputEditText inputName = form.findViewById(R.id.inputName);
         TextInputEditText inputDosage = form.findViewById(R.id.inputDosage);
         TextView inputTime = form.findViewById(R.id.timeText);
+        dialogTimeText = inputTime;
 
         ToggleButton toggleMonday = form.findViewById(R.id.toggleMonday);
         ToggleButton toggleTuesday = form.findViewById(R.id.toggleTuesday);
@@ -70,12 +68,9 @@ public class MedicationActivity extends AppCompatActivity
         ToggleButton toggleSunday = form.findViewById(R.id.toggleSunday);
 
         Button setTimeButton = form.findViewById(R.id.buttonSetTime);
-        setTimeButton.setOnClickListener(v -> {
-            // TODO: make the spinner reflect the previously set time.
-            new TimePickerFragment().show(getSupportFragmentManager(), "timePicker");
-        });
+        setTimeButton.setOnClickListener(v -> new TimePickerFragment().show(getSupportFragmentManager(), "timePicker"));
 
-        if (isEdit)
+        if (isEdit && existing != null)
         {
             medicationTime = existing.getTime();
 
@@ -90,7 +85,7 @@ public class MedicationActivity extends AppCompatActivity
             toggleSaturday.setChecked(existing.getWeekday(Medication.Weekday.SATURDAY));
             toggleSunday.setChecked(existing.getWeekday(Medication.Weekday.SUNDAY));
         }
-        // TODO: make inputTime text update when the time selector exits.
+
         inputTime.setText(medicationTime.toString());
 
         AlertDialog.Builder builder = new AlertDialog.Builder(this)
@@ -99,9 +94,10 @@ public class MedicationActivity extends AppCompatActivity
                 .setPositiveButton("Save", null)
                 .setNegativeButton("Cancel", null);
 
-        if (isEdit)
+        if (isEdit && existing != null)
         {
             builder.setNeutralButton("Delete", (d, which) -> {
+                NotificationHelper.cancelMedicationAlarms(this, existing);
                 DataHandler.getInstance().removeMedication(position);
                 adapter.notifyItemRemoved(position);
                 updateEmptyState();
@@ -112,79 +108,43 @@ public class MedicationActivity extends AppCompatActivity
 
         dialogCreateMedication.setOnShowListener(d ->
                 dialogCreateMedication.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-                    String name = inputName.getText().toString().trim();
-                    String dosage = inputDosage.getText().toString().trim();
+                    String name = inputName.getText() != null ? inputName.getText().toString().trim() : "";
+                    String dosage = inputDosage.getText() != null ? inputDosage.getText().toString().trim() : "";
 
                     if (TextUtils.isEmpty(name)) {
                         inputName.setError("Name is required");
                         return;
                     }
 
-                    if (isEdit) {
+                    if (isEdit && existing != null) {
                         existing.setName(name);
                         existing.setDosage(dosage);
                         existing.setTime(medicationTime);
 
-                        if (toggleMonday.isChecked())
-                        {
-                            existing.setWeekday(Medication.Weekday.MONDAY);
-                        }
-                        if (toggleTuesday.isChecked())
-                        {
-                            existing.setWeekday(Medication.Weekday.TUESDAY);
-                        }
-                        if (toggleWednesday.isChecked())
-                        {
-                            existing.setWeekday(Medication.Weekday.WEDNESDAY);
-                        }
-                        if (toggleThursday.isChecked())
-                        {
-                            existing.setWeekday(Medication.Weekday.THURSDAY);
-                        }
-                        if (toggleFriday.isChecked())
-                        {
-                            existing.setWeekday(Medication.Weekday.FRIDAY);
-                        }
-                        if (toggleSaturday.isChecked())
-                        {
-                            existing.setWeekday(Medication.Weekday.SATURDAY);
-                        }
-                        if (toggleSunday.isChecked())
-                        {
-                            existing.setWeekday(Medication.Weekday.SUNDAY);
-                        }
+                        setOrUnsetWeekday(existing, Medication.Weekday.MONDAY, toggleMonday.isChecked());
+                        setOrUnsetWeekday(existing, Medication.Weekday.TUESDAY, toggleTuesday.isChecked());
+                        setOrUnsetWeekday(existing, Medication.Weekday.WEDNESDAY, toggleWednesday.isChecked());
+                        setOrUnsetWeekday(existing, Medication.Weekday.THURSDAY, toggleThursday.isChecked());
+                        setOrUnsetWeekday(existing, Medication.Weekday.FRIDAY, toggleFriday.isChecked());
+                        setOrUnsetWeekday(existing, Medication.Weekday.SATURDAY, toggleSaturday.isChecked());
+                        setOrUnsetWeekday(existing, Medication.Weekday.SUNDAY, toggleSunday.isChecked());
+
+                        NotificationHelper.scheduleMedicationAlarms(this, existing);
                         adapter.notifyItemChanged(position);
                     } else {
-                        int newPosition = DataHandler.getInstance().addMedication(new Medication(name, dosage));
-                        DataHandler.getInstance().getMedication(newPosition).setTime(medicationTime);
-                        if (toggleMonday.isChecked())
-                        {
-                            DataHandler.getInstance().getMedication(newPosition).setWeekday(Medication.Weekday.MONDAY);
-                        }
-                        if (toggleTuesday.isChecked())
-                        {
-                            DataHandler.getInstance().getMedication(newPosition).setWeekday(Medication.Weekday.TUESDAY);
-                        }
-                        if (toggleWednesday.isChecked())
-                        {
-                            DataHandler.getInstance().getMedication(newPosition).setWeekday(Medication.Weekday.WEDNESDAY);
-                        }
-                        if (toggleThursday.isChecked())
-                        {
-                            DataHandler.getInstance().getMedication(newPosition).setWeekday(Medication.Weekday.THURSDAY);
-                        }
-                        if (toggleFriday.isChecked())
-                        {
-                            DataHandler.getInstance().getMedication(newPosition).setWeekday(Medication.Weekday.FRIDAY);
-                        }
-                        if (toggleSaturday.isChecked())
-                        {
-                            DataHandler.getInstance().getMedication(newPosition).setWeekday(Medication.Weekday.SATURDAY);
-                        }
-                        if (toggleSunday.isChecked())
-                        {
-                            DataHandler.getInstance().getMedication(newPosition).setWeekday(Medication.Weekday.SUNDAY);
-                        }
+                        Medication newMed = new Medication(name, dosage);
+                        newMed.setTime(medicationTime);
+
+                        setOrUnsetWeekday(newMed, Medication.Weekday.MONDAY, toggleMonday.isChecked());
+                        setOrUnsetWeekday(newMed, Medication.Weekday.TUESDAY, toggleTuesday.isChecked());
+                        setOrUnsetWeekday(newMed, Medication.Weekday.WEDNESDAY, toggleWednesday.isChecked());
+                        setOrUnsetWeekday(newMed, Medication.Weekday.THURSDAY, toggleThursday.isChecked());
+                        setOrUnsetWeekday(newMed, Medication.Weekday.FRIDAY, toggleFriday.isChecked());
+                        setOrUnsetWeekday(newMed, Medication.Weekday.SATURDAY, toggleSaturday.isChecked());
+                        setOrUnsetWeekday(newMed, Medication.Weekday.SUNDAY, toggleSunday.isChecked());
+
+                        int newPosition = DataHandler.getInstance().addMedication(newMed);
+                        NotificationHelper.scheduleMedicationAlarms(this, newMed);
                         adapter.notifyItemInserted(newPosition);
                     }
                     updateEmptyState();
@@ -194,9 +154,27 @@ public class MedicationActivity extends AppCompatActivity
         dialogCreateMedication.show();
     }
 
+    private void setOrUnsetWeekday(Medication med, Medication.Weekday weekday, boolean isChecked)
+    {
+        if (isChecked) {
+            med.setWeekday(weekday);
+        } else {
+            med.unsetWeekday(weekday);
+        }
+    }
+
     public void processSelectedTime(int hour, int minute)
     {
         medicationTime = LocalTime.of(hour, minute);
+        if (dialogTimeText != null)
+        {
+            dialogTimeText.setText(medicationTime.toString());
+        }
+    }
+
+    public LocalTime getMedicationTime()
+    {
+        return medicationTime;
     }
 
     private void updateEmptyState()
