@@ -121,26 +121,56 @@ public class DataHandler
 
     public boolean removeContact(int index)
     {
-        if (contacts.remove(index) == null)
+        if (contacts.elementAt(index) == null)
         {
             return false;
         }
 
-        changedContacts = true;
-        saveSql();
+        ContactDao contactDao = database.contactDao();
+        contactDao.deleteContact(contacts.elementAt(index));
+
+        contacts.removeElementAt(index);
+
         return true;
     }
 
     public boolean removeMedication(int index)
     {
-        if (medications.remove(index) == null)
+        if (medications.elementAt(index) == null)
         {
             return false;
         }
 
+        MedicationDao medicationDao = database.medicationDao();
+        medicationDao.deleteMedication(medications.elementAt(index));
+
+        medications.removeElementAt(index);
+
+        return true;
+    }
+
+    public void replaceMedication(int index, Medication medication)
+    {
+        if (medications.elementAt(index) == null)
+        {
+            return;
+        }
+
+        medications.set(index, medication);
         changedMedications = true;
         saveSql();
-        return true;
+    }
+
+    public void replaceContact(int index, Contact contact)
+    {
+        if (contacts.elementAt(index) == null)
+        {
+            return;
+        }
+
+        contacts.set(index, contact);
+        changedContacts = true;
+        saveSql();
     }
 
     private DataHandler()

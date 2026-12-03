@@ -130,6 +130,7 @@ public class MedicationActivity extends AppCompatActivity
                         setOrUnsetWeekday(existing, Medication.Weekday.SUNDAY, toggleSunday.isChecked());
 
                         NotificationHelper.scheduleMedicationAlarms(this, existing);
+                        DataHandler.getInstance().replaceMedication(position, existing);
                         adapter.notifyItemChanged(position);
                     } else {
                         Medication newMed = new Medication(name, dosage);
