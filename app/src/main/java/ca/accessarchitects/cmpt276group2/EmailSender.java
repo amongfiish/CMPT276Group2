@@ -25,6 +25,7 @@ import javax.mail.Transport;
 import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeMessage;
 
+// Helper for sending async email notifications
 public class EmailSender
 {
     private static final String TAG = "EmailSender";
@@ -36,11 +37,14 @@ public class EmailSender
     private static final String SMTP_HOST = "smtp.gmail.com";
     private static final int SMTP_PORT = 465;
 
+    // Callback interface for email sending results
     public interface EmailCallback
     {
+        // Gets called when the email is sent
         void onComplete(boolean success, String message);
     }
 
+    // Gets list of the contact(s) email address(es)
     public static List<String> getContactEmails(Context context)
     {
         DataHandler handler = DataHandler.getInstance();
@@ -63,17 +67,20 @@ public class EmailSender
         return new ArrayList<>(uniqueEmails);
     }
 
+    // Checks if there are any contacts
     public static boolean hasContactEmails(Context context)
     {
         return !getContactEmails(context).isEmpty();
     }
 
+    // Makes the subject line for the email
     public static String buildSubject(String medName)
     {
         String safeName = (medName != null && !medName.trim().isEmpty()) ? medName.trim() : "Medication";
         return "Medication Reminder: " + sanitizeHeader(safeName);
     }
 
+    // Makes the body for the email
     public static String buildBody(String medName, String dosage)
     {
         String safeName = (medName != null && !medName.trim().isEmpty()) ? medName.trim() : "Medication";
@@ -103,6 +110,7 @@ public class EmailSender
         return body.toString();
     }
 
+    // Sends email notification
     public static void sendBackgroundEmailAsync(
             Context context,
             String medName,
@@ -144,6 +152,7 @@ public class EmailSender
         });
     }
 
+    // Configures SMTP session and sends it to contacts
     private static void sendSmtpEmail(
             String host,
             int port,
@@ -197,6 +206,7 @@ public class EmailSender
         Transport.send(message);
     }
 
+    // Prevents header injection attacks
     private static String sanitizeHeader(String value)
     {
         if (value == null)

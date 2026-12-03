@@ -4,8 +4,10 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
+// Reinitialize notification channels and reschedule medication alarms
 public class BootReceiver extends BroadcastReceiver
 {
+    // Receives the boot completed broadcast and schedules alarms for all medications
     @Override
     public void onReceive(Context context, Intent intent)
     {

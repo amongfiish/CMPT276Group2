@@ -6,7 +6,6 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import java.util.List;
 
 // manages the elements in our scrolling list of contacts.
 public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactViewHolder>
