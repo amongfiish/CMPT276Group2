@@ -97,6 +97,7 @@ public class ContactActivity extends AppCompatActivity
                         existing.setEmail(email);
                         existing.setPhoneNumber(phone);
                         adapter.notifyItemChanged(position);
+                        DataHandler.getInstance().replaceContact(position, existing);
                     } else {
                         int newPosition = DataHandler.getInstance().addContact(new Contact(name, email, phone));
                         adapter.notifyItemInserted(newPosition);
