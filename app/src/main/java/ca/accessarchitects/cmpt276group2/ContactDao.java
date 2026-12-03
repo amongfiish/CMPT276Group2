@@ -8,9 +8,15 @@ import androidx.room3.Query;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.List;
+
+// the different operations that can be used to access and update contacts in the database
 @Dao
 public interface ContactDao
 {
+    @Query("SELECT * FROM Contact")
+    public List<Contact> getAll();
+
     @Query("SELECT * FROM Contact WHERE name = :name")
     public Contact getByName(@NotNull String name);
 

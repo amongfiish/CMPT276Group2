@@ -9,6 +9,10 @@ public class DataHandler
     public Vector<Contact> contacts;
     public Vector<Medication> medications;
 
+    private MyDatabase database;
+    private boolean changedMedications;
+    private boolean changedContacts;
+
     private static DataHandler singleton = null;
 
     public static DataHandler getInstance()
@@ -21,14 +25,52 @@ public class DataHandler
         return singleton;
     }
 
+    public void setDatabase(MyDatabase database)
+    {
+        this.database = database;
+        loadSql();
+    }
+
     public void loadSql()
     {
-        // TODO: load from database
+        if (database == null)
+        {
+            return;
+        }
+
+        MedicationDao medicationDao = database.medicationDao();
+        medications = new Vector<>(medicationDao.getAll());
+
+        ContactDao contactDao = database.contactDao();
+        contacts = new Vector<>(contactDao.getAll());
     }
 
     public void saveSql()
     {
-        // TODO: save to database
+        if (database == null)
+        {
+            return;
+        }
+
+        if (changedMedications)
+        {
+            changedMedications = false;
+            MedicationDao medicationDao = database.medicationDao();
+            for (Medication medication : medications)
+            {
+                medicationDao.insertMedication(medication);
+            }
+        }
+
+        if (changedContacts)
+        {
+            changedContacts = false;
+            ContactDao contactDao = database.contactDao();
+            for (Contact contact : contacts)
+            {
+                contactDao.insertContact(contact);
+            }
+        }
     }
 
     public Contact getContact(int index)
@@ -63,13 +105,17 @@ public class DataHandler
 
     public int addContact(Contact contact)
     {
+        changedContacts = true;
         contacts.add(contact);
+        saveSql();
         return contacts.size() - 1;
     }
 
     public int addMedication(Medication medication)
     {
+        changedMedications = true;
         medications.add(medication);
+        saveSql();
         return medications.size() - 1;
     }
 
@@ -79,6 +125,9 @@ public class DataHandler
         {
             return false;
         }
+
+        changedContacts = true;
+        saveSql();
         return true;
     }
 
@@ -89,6 +138,8 @@ public class DataHandler
             return false;
         }
 
+        changedMedications = true;
+        saveSql();
         return true;
     }
 
