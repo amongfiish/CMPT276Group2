@@ -21,6 +21,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+// Main activity of the app
 public class MainActivity extends AppCompatActivity
 {
 
@@ -30,6 +31,8 @@ public class MainActivity extends AppCompatActivity
     private TakeMedicationAdapter dueAdapter;
     private TextView emptyMedsText;
 
+    // Initializes the UI layout, notification channels, the list of due medications,
+    // and listeners for the nav bar
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
@@ -70,6 +73,7 @@ public class MainActivity extends AppCompatActivity
         dueList.setAdapter(dueAdapter);
     }
 
+    // Checks if a user is signed in or not when first opening the app
     @Override
     public void onStart()
     {
@@ -84,7 +88,7 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
-    // refresh whenever we come back, e.g. after adding a medication
+    // Refresh whenever we come back, e.g. after adding a medication
     @Override
     protected void onResume()
     {
@@ -95,6 +99,7 @@ public class MainActivity extends AppCompatActivity
         emptyMedsText.setVisibility(hasMedications ? View.GONE : View.VISIBLE);
     }
 
+    // Requests for notification permissions
     private void checkNotificationPermission()
     {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)

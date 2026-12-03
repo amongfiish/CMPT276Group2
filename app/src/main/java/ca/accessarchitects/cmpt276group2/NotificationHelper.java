@@ -14,6 +14,8 @@ import androidx.core.content.ContextCompat;
 
 import java.util.Calendar;
 
+// Manages notification channel creation, scheduling, and displaying system notifications for
+// medication reminders
 public class NotificationHelper
 {
     public static final String CHANNEL_ID = "medication_reminders_channel";
@@ -24,6 +26,7 @@ public class NotificationHelper
     public static final String EXTRA_DAY_OF_WEEK = "extra_day_of_week";
     public static final String EXTRA_IS_DAILY = "extra_is_daily";
 
+    // Creates notification channel
     public static void createNotificationChannel(Context context)
     {
         NotificationChannel channel = new NotificationChannel(
@@ -42,6 +45,7 @@ public class NotificationHelper
         }
     }
 
+    // Schedules an alarm for a medication for its scheduled day(s)
     public static void scheduleMedicationAlarms(Context context, Medication medication)
     {
         if (medication == null || medication.getTime() == null)
@@ -132,6 +136,7 @@ public class NotificationHelper
         }
     }
 
+    // Helper method to schedule alarms
     private static void scheduleAlarm(AlarmManager alarmManager, long triggerAtMillis, PendingIntent pendingIntent)
     {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
@@ -151,6 +156,7 @@ public class NotificationHelper
         }
     }
 
+    // Cancels current alarms for the associated medication
     public static void cancelMedicationAlarms(Context context, Medication medication)
     {
         if (medication == null)
@@ -196,6 +202,7 @@ public class NotificationHelper
         }
     }
 
+    // Reschedules the next alarm for a medication after it triggers
     public static void rescheduleNextOccurrence(Context context, int medicationId, String name, String dosage, int calendarDay, boolean isDaily)
     {
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
@@ -246,6 +253,7 @@ public class NotificationHelper
         }
     }
 
+    // Displays system notification to user
     public static void showNotification(Context context, int notificationId, String title, String message)
     {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
@@ -287,17 +295,20 @@ public class NotificationHelper
         }
     }
 
+    // Cancels an active notification
     public static void cancelNotification(Context context, int notificationId)
     {
         NotificationManagerCompat notificationManager = NotificationManagerCompat.from(context);
         notificationManager.cancel(notificationId);
     }
 
+    // Creates a unique request code
     public static int getRequestCode(int medicationId, int subId)
     {
         return (medicationId * 10) + (subId % 10);
     }
 
+    // Converts Medication.Weekday enum to a Calendar day int
     public static int toCalendarDay(Medication.Weekday weekday)
     {
         switch (weekday)
@@ -312,6 +323,7 @@ public class NotificationHelper
         }
     }
 
+    // Turns a Calendar day int to a Medication.Weekday enum
     public static Medication.Weekday fromCalendarDay(int calendarDay)
     {
         switch (calendarDay)

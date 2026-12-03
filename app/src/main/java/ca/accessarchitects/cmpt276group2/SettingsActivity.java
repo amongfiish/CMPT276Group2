@@ -12,14 +12,13 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.firebase.auth.FirebaseAuth;
 
-// The settings page (activity). Will eventually contain
-// switches, radio buttons, etc. for customizing the app. Works with
-// the Settings class.
+// Deals with showing different notification time options and logging out
 public class SettingsActivity extends AppCompatActivity
 {
     private FirebaseAuth mAuth;
     private Button logoutButton;
 
+    // Initializes UI layout and logout button listener
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
