@@ -47,11 +47,11 @@ public class Medication
             {
                 if (weekdayString.charAt(day.ordinal()) == '1')
                 {
-                    weekdayMap.replace(day, true);
+                    weekdayMap.put(day, true);
                 }
                 else
                 {
-                    weekdayMap.replace(day, false);
+                    weekdayMap.put(day, false);
                 }
             }
 
