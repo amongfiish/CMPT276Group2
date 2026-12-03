@@ -19,8 +19,6 @@ import java.util.Calendar;
 public class NotificationHelper
 {
     public static final String CHANNEL_ID = "medication_reminders_channel";
-    public static final String CHANNEL_NAME = "Medication Reminders";
-    public static final String CHANNEL_DESC = "Notifications for scheduled medication times";
 
     public static final String EXTRA_MEDICATION_ID = "extra_medication_id";
     public static final String EXTRA_MEDICATION_NAME = "extra_medication_name";
@@ -33,10 +31,10 @@ public class NotificationHelper
     {
         NotificationChannel channel = new NotificationChannel(
                 CHANNEL_ID,
-                CHANNEL_NAME,
+                context.getString(R.string.notification_channel_name),
                 NotificationManager.IMPORTANCE_HIGH
         );
-        channel.setDescription(CHANNEL_DESC);
+        channel.setDescription(context.getString(R.string.notification_channel_description));
         channel.enableVibration(true);
         channel.enableLights(true);
 

@@ -41,7 +41,7 @@
             android:id="@+id/takenButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Mark taken"
+            android:text="@string/take_mark_taken"
             app:strokeWidth="2dp" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -9,7 +9,7 @@
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Name">
+        android:hint="@string/med_hint_name">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/inputName"
@@ -22,7 +22,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:hint="Dosage">
+        android:hint="@string/med_hint_dosage">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/inputDosage"
@@ -50,7 +50,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Set Time" />
+            android:text="@string/med_set_time" />
     </LinearLayout>
 
     <LinearLayout
@@ -63,16 +63,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Monday" />
+            android:text="@string/weekday_monday" />
 
         <ToggleButton
             android:id="@+id/toggleMonday"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:checked="false"
-            android:text="Monday"
-            android:textOff="off"
-            android:textOn="on" />
+            android:contentDescription="@string/weekday_monday"
+            android:textOff="@string/toggle_off"
+            android:textOn="@string/toggle_on" />
     </LinearLayout>
 
     <LinearLayout
@@ -86,16 +86,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Tuesday" />
+            android:text="@string/weekday_tuesday" />
 
         <ToggleButton
             android:id="@+id/toggleTuesday"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:checked="false"
-            android:text="Monday"
-            android:textOff="off"
-            android:textOn="on" />
+            android:contentDescription="@string/weekday_tuesday"
+            android:textOff="@string/toggle_off"
+            android:textOn="@string/toggle_on" />
     </LinearLayout>
 
     <LinearLayout
@@ -109,16 +109,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Wednesday" />
+            android:text="@string/weekday_wednesday" />
 
         <ToggleButton
             android:id="@+id/toggleWednesday"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:checked="false"
-            android:text="Monday"
-            android:textOff="off"
-            android:textOn="on" />
+            android:contentDescription="@string/weekday_wednesday"
+            android:textOff="@string/toggle_off"
+            android:textOn="@string/toggle_on" />
     </LinearLayout>
 
     <LinearLayout
@@ -132,16 +132,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Thursday" />
+            android:text="@string/weekday_thursday" />
 
         <ToggleButton
             android:id="@+id/toggleThursday"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:checked="false"
-            android:text="Monday"
-            android:textOff="off"
-            android:textOn="on" />
+            android:contentDescription="@string/weekday_thursday"
+            android:textOff="@string/toggle_off"
+            android:textOn="@string/toggle_on" />
     </LinearLayout>
 
     <LinearLayout
@@ -155,16 +155,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Friday" />
+            android:text="@string/weekday_friday" />
 
         <ToggleButton
             android:id="@+id/toggleFriday"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:checked="false"
-            android:text="Monday"
-            android:textOff="off"
-            android:textOn="on" />
+            android:contentDescription="@string/weekday_friday"
+            android:textOff="@string/toggle_off"
+            android:textOn="@string/toggle_on" />
     </LinearLayout>
 
     <LinearLayout
@@ -178,16 +178,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Saturday" />
+            android:text="@string/weekday_saturday" />
 
         <ToggleButton
             android:id="@+id/toggleSaturday"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:checked="false"
-            android:text="Monday"
-            android:textOff="off"
-            android:textOn="on" />
+            android:contentDescription="@string/weekday_saturday"
+            android:textOff="@string/toggle_off"
+            android:textOn="@string/toggle_on" />
     </LinearLayout>
 
     <LinearLayout
@@ -201,16 +201,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Sunday" />
+            android:text="@string/weekday_sunday" />
 
         <ToggleButton
             android:id="@+id/toggleSunday"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:checked="false"
-            android:text="Monday"
-            android:textOff="off"
-            android:textOn="on" />
+            android:contentDescription="@string/weekday_sunday"
+            android:textOff="@string/toggle_off"
+            android:textOn="@string/toggle_on" />
     </LinearLayout>
 
 </LinearLayout>

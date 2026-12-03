@@ -11,6 +11,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 import java.util.Set;
 
+import android.content.Context;
+
 // Draws the grid of days for one month. A day number of 0 means an empty cell
 // (the blank spots before the 1st of the month).
 public class CalendarDayAdapter extends RecyclerView.Adapter<CalendarDayAdapter.DayViewHolder> {
@@ -41,6 +43,7 @@ public class CalendarDayAdapter extends RecyclerView.Adapter<CalendarDayAdapter.
     @Override
     public void onBindViewHolder(@NonNull DayViewHolder holder, int position) {
         int day = days.get(position);
+        Context context = holder.itemView.getContext();
 
         // empty cell before the 1st of the month
         if (day == 0) {
@@ -56,12 +59,14 @@ public class CalendarDayAdapter extends RecyclerView.Adapter<CalendarDayAdapter.
         if (medicationDays.contains(day)) {
             holder.dayNumber.setBackgroundResource(R.drawable.day_highlight);
             holder.dayNumber.setTextColor(0xFFFFFFFF);
-            holder.dayNumber.setContentDescription("Day " + day + ", has medication");
+            holder.dayNumber.setContentDescription(
+                    context.getString(R.string.calendar_day_desc_medication, day));
             holder.dayNumber.setOnClickListener(v -> listener.onDayClick(day));
         } else {
             holder.dayNumber.setBackground(null);
             holder.dayNumber.setTextColor(0xFF222222);
-            holder.dayNumber.setContentDescription("Day " + day);
+            holder.dayNumber.setContentDescription(
+                    context.getString(R.string.calendar_day_desc, day));
             holder.dayNumber.setOnClickListener(null);
             holder.dayNumber.setClickable(false);
         }

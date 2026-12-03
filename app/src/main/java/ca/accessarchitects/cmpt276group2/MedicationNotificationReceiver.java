@@ -22,23 +22,24 @@ public class MedicationNotificationReceiver extends BroadcastReceiver
 
         String rawName = intent.getStringExtra(NotificationHelper.EXTRA_MEDICATION_NAME);
 
-        String name = (rawName != null && !rawName.trim().isEmpty()) ? rawName.trim() : "Medication";
-
+        String name = (rawName != null && !rawName.trim().isEmpty())
+                ? rawName.trim()
+                : context.getString(R.string.notif_default_name);
         String dosage = intent.getStringExtra(NotificationHelper.EXTRA_MEDICATION_DOSAGE);
 
         int calendarDay = intent.getIntExtra(NotificationHelper.EXTRA_DAY_OF_WEEK, -1);
 
         boolean isDaily = intent.getBooleanExtra(NotificationHelper.EXTRA_IS_DAILY, false);
 
-        String title = "Medication Reminder: " + name;
+        String title = context.getString(R.string.notif_title, name);
         String message;
         if (dosage != null && !dosage.trim().isEmpty())
         {
-            message = "Time to take your " + dosage + " of " + name + ".";
+            message = context.getString(R.string.notif_message_with_dosage, dosage.trim(), name);
         }
         else
         {
-            message = "Time to take your " + name + ".";
+            message = context.getString(R.string.notif_message_no_dosage, name);
         }
 
         int notificationId = (medicationId != -1) ? medicationId : (int) System.currentTimeMillis();

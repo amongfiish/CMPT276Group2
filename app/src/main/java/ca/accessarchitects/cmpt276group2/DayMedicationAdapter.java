@@ -42,7 +42,8 @@ public class DayMedicationAdapter extends RecyclerView.Adapter<DayMedicationAdap
     {
         Medication med = medications.get(position);
         holder.name.setText(med.getName());
-        holder.dosage.setText(med.getDosage() + " · " + med.getTime());
+        holder.dosage.setText(holder.itemView.getContext()
+                .getString(R.string.med_dosage_time, med.getDosage(), med.getTime()));
     }
 
     @Override
