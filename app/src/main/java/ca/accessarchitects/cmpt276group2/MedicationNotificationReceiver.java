@@ -5,7 +5,8 @@ import android.content.Context;
 import android.content.Intent;
 
 // Responsible for displaying system notification, rescheduling next occurrence
-// and sending email notification to the contact(s)
+// and sending email notification to the contact(s).
+// If the dose was already marked as taken today, no notification or email is sent.
 public class MedicationNotificationReceiver extends BroadcastReceiver
 {
     // Gets medication reminder broadcast, shows the notification, schedules the next occurrence,
@@ -31,6 +32,16 @@ public class MedicationNotificationReceiver extends BroadcastReceiver
 
         boolean isDaily = intent.getBooleanExtra(NotificationHelper.EXTRA_IS_DAILY, false);
 
+        // always schedule the next occurrence (next week or next day), taken or not
+        NotificationHelper.rescheduleNextOccurrence(context, medicationId, name, dosage, calendarDay, isDaily);
+
+        // the user already pressed Taken for today, so there is nothing to remind anyone about
+        Medication med = findMedicationById(medicationId);
+        if (med != null && med.isTakenToday())
+        {
+            return;
+        }
+
         String title = context.getString(R.string.notif_title, name);
         String message;
         if (dosage != null && !dosage.trim().isEmpty())
@@ -46,9 +57,6 @@ public class MedicationNotificationReceiver extends BroadcastReceiver
 
         NotificationHelper.showNotification(context, notificationId, title, message);
 
-        // Reschedule next occurrence (next week or next day)
-        NotificationHelper.rescheduleNextOccurrence(context, medicationId, name, dosage, calendarDay, isDaily);
-
         // Send email notification to contacts if any exist
         if (EmailSender.hasContactEmails(context))
         {
@@ -60,5 +68,20 @@ public class MedicationNotificationReceiver extends BroadcastReceiver
                     (success, resultMessage) -> pendingResult.finish()
             );
         }
+    }
+
+    // looks the medication up by id, or returns null if it isn't in memory
+    private Medication findMedicationById(int medicationId)
+    {
+        DataHandler data = DataHandler.getInstance();
+        for (int i = 0; i < data.getMedicationCount(); i++)
+        {
+            Medication med = data.getMedication(i);
+            if (med != null && med.getId() == medicationId)
+            {
+                return med;
+            }
+        }
+        return null;
     }
 }

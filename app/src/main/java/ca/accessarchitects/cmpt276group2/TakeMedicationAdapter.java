@@ -60,9 +60,6 @@ public class TakeMedicationAdapter extends RecyclerView.Adapter<TakeMedicationAd
                 notifyItemChanged(pos);
             }
 
-            // TODO (reminders): stopping reminder after taken
-
-            // TODO (database): save medication
         });
     }
 
